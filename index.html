@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philosophy Bible Academy — Átfogó Filozófiai Szigorlat (HU / EN / 中文)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle" class="icon-btn mobile-only" aria-label="Toggle menu">☰</button>
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <div class="brand-logo">Φ</div>
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="brandTitle">Filozófia Szigorlat Akadémia</span>
+            <span class="brand-sub" data-i18n="brandSub">Ókortól napjainkig • Kánon, Elméletek &amp; Gondolatkísérletek</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="globalSearch" placeholder="Keresés filozófusok, könyvek, tételek, fogalmak között..." autocomplete="off" />
+          <div id="searchResults" class="search-dropdown hidden"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn" data-lang="hu">HU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Theme">☀</button>
+        <div class="progress-pill" id="progressPill" title="Exam readiness progress">
+          <span class="progress-dot"></span>
+          <span id="progressText">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-heading" data-i18n="navOverview">Szigorlati Központ</div>
+          <button class="nav-item active" data-view="home">
+            <span class="nav-icon">◈</span>
+            <span class="nav-label" data-i18n="navDashboard">Kezdőlap &amp; Tanulási Térkép</span>
+          </button>
+          <button class="nav-item" data-view="books">
+            <span class="nav-icon">▤</span>
+            <span class="nav-label" data-i18n="navBooks">Alapkönyvek Kánonja (56)</span>
+          </button>
+          <button class="nav-item" data-view="labs">
+            <span class="nav-icon">⚙</span>
+            <span class="nav-label" data-i18n="navAllLabs">Gondolatkísérlet Laborok (14)</span>
+          </button>
+          <button class="nav-item" data-view="theses">
+            <span class="nav-icon">✎</span>
+            <span class="nav-label" data-i18n="navTheses">Szigorlati Tételbank (24)</span>
+          </button>
+          <button class="nav-item" data-view="atlas">
+            <span class="nav-icon">❖</span>
+            <span class="nav-label" data-i18n="navAtlas">Fogalom-Atlasz &amp; Hatásháló</span>
+          </button>
+          <button class="nav-item" data-view="quiz">
+            <span class="nav-icon">✓</span>
+            <span class="nav-label" data-i18n="navQuiz">Szigorlati Kvíz (30)</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-heading" data-i18n="navChapters">Kurzusfejezetek (1–16)</div>
+          <nav id="chapterNav" class="chapter-nav"></nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="mode-toggle-box">
+            <label class="switch-row">
+              <input type="checkbox" id="beginnerHighlightToggle" checked />
+              <span class="switch-slider"></span>
+              <span class="switch-label" data-i18n="beginnerHintsLabel">Kezdő magyarázatok kiemelése</span>
+            </label>
+          </div>
+          <button id="resetProgressBtn" class="ghost-btn small" data-i18n="resetProgress">Haladás nullázása</button>
+        </div>
+      </aside>
+
+      <!-- Main Reading & Simulator Area -->
+      <main id="mainContent" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/i18n.js"></script>
+  <script src="data/books.js"></script>
+  <script src="data/theses.js"></script>
+  <script src="data/chapters_part1.js"></script>
+  <script src="data/chapters_part2.js"></script>
+  <script src="data/chapters_part3.js"></script>
+  <script src="data/chapters_part4.js"></script>
+  <script src="data/chapters_part5.js"></script>
+  <script src="data/chapters_part6.js"></script>
+  <script src="simulators/sims_ancient_modern.js"></script>
+  <script src="simulators/sims_modern_systematic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
